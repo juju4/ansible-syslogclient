@@ -87,6 +87,7 @@
         # only a command, not a shell
         # validate: 'chown root %s && logrotate -dv %s'
         # validate: 'logrotate -dv %s'
+      when: ansible_facts['os_family'] != "RedHat"
 
     - name: Configure logrotate extras
       ansible.builtin.template:
