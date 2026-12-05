@@ -114,6 +114,16 @@
         backup: "{{ syslogclient_backup | default(false) }}"
       with_items: "{{ syslogclient_logrotate_syslog_template_extras }}"
 
+- name: Check /etc/logrotate.conf
+  ansible.builtin.command:
+    cmd: cat /etc/logrotate.conf
+  changed_when: false
+  failed_when: false
+- name: Check /etc/logrotate.d
+  ansible.builtin.command:
+    cmd: ls -l /etc/logrotate.d
+  changed_when: false
+
 - name: Global logrotate configuration validation
   ansible.builtin.command:
     cmd: logrotate -dv /etc/logrotate.conf
